@@ -1,0 +1,17 @@
+[Unit]
+Description=Render queue: sends .blend files through Blender
+StartLimitIntervalSec=0
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+# Optional settings, see the top of render.py.
+EnvironmentFile=-%h/.config/render-queue.env
+ExecStart=/usr/bin/python3 %h/render-queue/render.py worker
+Restart=always
+RestartSec=5
+# Everything else on the server goes first.
+Nice=15
+
+[Install]
+WantedBy=default.target
